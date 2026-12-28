@@ -32,6 +32,9 @@ data/processed/*
 # Trained model artifacts
 models/*
 !models/.gitkeep
+*.joblib
+*.pkl
+*.pickle
 
 # Temporary files and logs
 *.log
