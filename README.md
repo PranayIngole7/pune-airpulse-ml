@@ -12,6 +12,35 @@ Pune AirPulse is an end-to-end machine learning project that explores hourly air
 | API documentation | https://pune-airpulse-api.onrender.com/docs                      |
 | Dataset           | [Mendeley Data](https://data.mendeley.com/datasets/9rzgv6xd57/1) |
 
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Mendeley Dataset<br/>Hourly Pune Air Quality Data"]
+    B["Data Preparation<br/>check_forecasting_feasibility.py"]
+    C[("Processed Observations<br/>observations.csv")]
+    D["Feature Engineering<br/>features.py"]
+    E["Model Training & Evaluation<br/>train.py / training.py"]
+    F["Strategy Selection<br/>Validation MAE"]
+    G["Selected Strategy<br/>Persistence"]
+
+    H["FastAPI Application<br/>api.py"]
+    I["Docker Container"]
+    J["Render Cloud Deployment"]
+    K["POST /predict<br/>current_pm25"]
+    L["Next-hour PM2.5 Forecast"]
+
+    A --> B --> C --> D --> E --> F --> G
+
+    G -. "Deployment strategy" .-> H
+    H --> I --> J
+    K --> H
+    H --> L
+
+    style G fill:#d9ead3,stroke:#38761d
+    style L fill:#d9ead3,stroke:#38761d
+```
+
 ## 1. Dataset
 
 Hourly air-quality observations collected at MIT-WPU, Kothrud, Pune.
