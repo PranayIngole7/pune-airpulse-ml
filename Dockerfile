@@ -16,4 +16,4 @@ COPY models/model_metadata.json ./models/model_metadata.json
 
 EXPOSE 8000
 
-CMD ["uvicorn", "pune_airpulse.api:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn pune_airpulse.api:app --host 0.0.0.0 --port ${PORT:-8000}"]
