@@ -1,0 +1,10 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pune-airpulse:1.0.0
+    container_name: pune-airpulse-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
